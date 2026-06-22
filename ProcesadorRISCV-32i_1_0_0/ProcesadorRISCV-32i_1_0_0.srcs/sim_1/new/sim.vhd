@@ -20,13 +20,7 @@ architecture Behavioral of sim is
     signal clk_s            : std_logic := '0';
     signal rst_s            : std_logic := '0';
     signal btn_s            : std_logic_vector(3 downto 0) := (others => '0');
-    signal btn_sel_s        : std_logic;
-    signal halted_s         : std_logic;
     signal led_s            : std_logic_vector(3 downto 0);
-    signal led_sel_s        : std_logic;
-    signal ram_sel_s        : std_logic;
-    signal resume_pulse_s   : std_logic;
-    signal store_data_dbg_s : std_logic_vector(31 downto 0);
 
     procedure wait_cycles(signal clk_i : in std_logic; constant n : natural) is
     begin
@@ -47,44 +41,6 @@ architecture Behavioral of sim is
         wait_cycles(clk_i, high_cycles);
         btn_io(idx) <= '0';
         wait_cycles(clk_i, gap_cycles);
-    end procedure;
-
-    procedure wait_until_halted(
-        signal clk_i     : in std_logic;
-        signal halted_i  : in std_logic;
-        constant max_cycles : natural;
-        constant label_s : string
-    ) is
-    begin
-        for i in 0 to max_cycles loop
-            if halted_i = '1' then
-                return;
-            end if;
-            wait until rising_edge(clk_i);
-        end loop;
-
-        assert false
-            report "Timeout waiting for halt at " & label_s
-            severity failure;
-    end procedure;
-
-    procedure wait_until_running(
-        signal clk_i     : in std_logic;
-        signal halted_i  : in std_logic;
-        constant max_cycles : natural;
-        constant label_s : string
-    ) is
-    begin
-        for i in 0 to max_cycles loop
-            if halted_i = '0' then
-                return;
-            end if;
-            wait until rising_edge(clk_i);
-        end loop;
-
-        assert false
-            report "Timeout waiting for run state at " & label_s
-            severity failure;
     end procedure;
 
     procedure wait_for_led(
@@ -119,16 +75,10 @@ architecture Behavioral of sim is
 begin
     DUT : entity work.cpu_2_0_0_wrapper
         port map (
-            btn_i_0_0            => btn_s,
-            btn_sel_o_0_0        => btn_sel_s,
-            clk_0_0              => clk_s,
-            halted_o_0_0         => halted_s,
-            led_o_0_0            => led_s,
-            led_sel_o_0_0        => led_sel_s,
-            ram_sel_o_0_0        => ram_sel_s,
-            resume_pulse_o_0_0   => resume_pulse_s,
-            rst_0_0              => rst_s,
-            store_data_dbg_o_0_0 => store_data_dbg_s
+            CLK100MHZ => clk_s,
+            btn       => btn_s,
+            ck_rst    => rst_s,
+            led       => led_s
         );
 
     clk_proc : process
@@ -142,24 +92,12 @@ begin
     end process;
 
     trace_proc : process(clk_s)
-        variable last_led_v          : std_logic_vector(3 downto 0) := (others => 'U');
-        variable last_halted_v       : std_logic := 'U';
-        variable last_resume_pulse_v : std_logic := 'U';
+        variable last_led_v : std_logic_vector(3 downto 0) := (others => 'U');
     begin
         if rising_edge(clk_s) then
             if led_s /= last_led_v and not has_unknown(led_s) then
                 report "TRACE led=" & integer'image(to_integer(unsigned(led_s))) severity note;
                 last_led_v := led_s;
-            end if;
-
-            if halted_s /= last_halted_v then
-                report "TRACE halted=" & std_logic'image(halted_s) severity note;
-                last_halted_v := halted_s;
-            end if;
-
-            if resume_pulse_s /= last_resume_pulse_v then
-                report "TRACE resume_pulse=" & std_logic'image(resume_pulse_s) severity note;
-                last_resume_pulse_v := resume_pulse_s;
             end if;
         end if;
     end process;
@@ -174,19 +112,16 @@ begin
         rst_s <= '0';
         wait_cycles(clk_s, 4);
 
-        report "TB: waiting for first breakpoint, expected FIB(2)=1" severity note;
-        wait_until_halted(clk_s, halted_s, WAIT_SHORT_CYCLES, "first ecall");
+        report "TB: waiting for first stage, expected FIB(2)=1" severity note;
         wait_for_led(clk_s, led_s, "0001", WAIT_SHORT_CYCLES, "FIB(2)");
 
-        report "TB: resume to second breakpoint, expected LED=15" severity note;
+        report "TB: advance to second stage, expected LED=15" severity note;
         pulse_button(clk_s, btn_s, 0, high_cycles => RESUME_HIGH_CYCLES, gap_cycles => RESUME_GAP_CYCLES);
-        wait_until_running(clk_s, halted_s, WAIT_SHORT_CYCLES, "after first resume");
-        wait_until_halted(clk_s, halted_s, WAIT_SHORT_CYCLES, "second ecall");
         wait_for_led(clk_s, led_s, "1111", WAIT_SHORT_CYCLES, "all leds on");
 
-        report "TB: resume into counter stage" severity note;
+        report "TB: advance into counter stage" severity note;
         pulse_button(clk_s, btn_s, 0, high_cycles => RESUME_HIGH_CYCLES, gap_cycles => RESUME_GAP_CYCLES);
-        wait_until_running(clk_s, halted_s, WAIT_SHORT_CYCLES, "counter stage");
+        wait_for_led(clk_s, led_s, "0000", WAIT_SHORT_CYCLES, "counter stage init");
 
         report "TB: increment counter with button 1" severity note;
         pulse_button(clk_s, btn_s, 1, high_cycles => BTN_STAGE_HIGH_CYCLES, gap_cycles => BTN_STAGE_GAP_CYCLES);
@@ -195,25 +130,17 @@ begin
         pulse_button(clk_s, btn_s, 1, high_cycles => BTN_STAGE_HIGH_CYCLES, gap_cycles => BTN_STAGE_GAP_CYCLES);
         wait_for_led(clk_s, led_s, "0010", WAIT_SHORT_CYCLES, "counter increment to 2");
 
-        report "TB: exit counter stage with button 0" severity note;
+        report "TB: exit counter stage with button 0 then resume animation" severity note;
         pulse_button(clk_s, btn_s, 0, high_cycles => BTN_STAGE_HIGH_CYCLES, gap_cycles => BTN_STAGE_GAP_CYCLES);
-        wait_until_halted(clk_s, halted_s, WAIT_SHORT_CYCLES, "halt before animation");
-
-        report "TB: resume into animation stage" severity note;
         pulse_button(clk_s, btn_s, 0, high_cycles => RESUME_HIGH_CYCLES, gap_cycles => RESUME_GAP_CYCLES);
-        wait_until_running(clk_s, halted_s, WAIT_SHORT_CYCLES, "animation stage");
         wait_for_led(clk_s, led_s, "0001", WAIT_LONG_CYCLES, "animation pattern 1");
         wait_for_led(clk_s, led_s, "0010", WAIT_LONG_CYCLES, "animation pattern 2");
 
-        report "TB: hold button 0 to leave animation" severity note;
+        report "TB: hold button 0 to leave animation and then resume final loop" severity note;
         btn_s(0) <= '1';
         wait for ANIMATION_EXIT_HOLD;
         btn_s(0) <= '0';
-        wait_until_halted(clk_s, halted_s, WAIT_LONG_CYCLES, "halt after animation");
-
-        report "TB: resume into final forever loop" severity note;
         pulse_button(clk_s, btn_s, 0, high_cycles => RESUME_HIGH_CYCLES, gap_cycles => RESUME_GAP_CYCLES);
-        wait_until_running(clk_s, halted_s, WAIT_SHORT_CYCLES, "forever loop");
         wait_for_led(clk_s, led_s, "0000", WAIT_SHORT_CYCLES, "final LED=0");
         wait_cycles(clk_s, 40);
 
@@ -221,12 +148,8 @@ begin
             report "Final LED value is not 0"
             severity failure;
 
-        assert halted_s = '0'
-            report "CPU should be running after the last resume"
-            severity failure;
-
-        assert not has_unknown(store_data_dbg_s)
-            report "store_data_dbg has unknown values"
+        assert not has_unknown(led_s)
+            report "LED bus has unknown values"
             severity failure;
 
         report "TB PASSED: cpu_2_0_0_wrapper completed the four-stage FPGA demo sequence" severity note;

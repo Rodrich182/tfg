@@ -13,8 +13,8 @@
     "design_tree": {
       "Data_memory_bd_0": "",
       "UPG_Memory_Interface_0": "",
-      "MMIO_Address_Decoder_0": "",
-      "GPIO_Peripheral_0": ""
+      "GPIO_Peripheral_0": "",
+      "MMIO_Address_Decoder_0": ""
     },
     "ports": {
       "MemWrite_0": {
@@ -332,64 +332,6 @@
           }
         }
       },
-      "MMIO_Address_Decoder_0": {
-        "vlnv": "xilinx.com:module_ref:MMIO_Address_Decoder:1.0",
-        "ip_revision": "1",
-        "xci_name": "UPG_2_0_0_MMIO_Address_Decoder_0_0",
-        "xci_path": "ip\\UPG_2_0_0_MMIO_Address_Decoder_0_0\\UPG_2_0_0_MMIO_Address_Decoder_0_0.xci",
-        "inst_hier_path": "MMIO_Address_Decoder_0",
-        "has_run_ip_tcl": "true",
-        "reference_info": {
-          "ref_type": "hdl",
-          "ref_name": "MMIO_Address_Decoder",
-          "boundary_crc": "0x0"
-        },
-        "ports": {
-          "addr_i": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "memwrite_i": {
-            "direction": "I"
-          },
-          "ram_rdata_i": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "led_rdata_i": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "btn_rdata_i": {
-            "direction": "I",
-            "left": "31",
-            "right": "0"
-          },
-          "ram_we_o": {
-            "direction": "O"
-          },
-          "led_we_o": {
-            "direction": "O"
-          },
-          "ram_sel_o": {
-            "direction": "O"
-          },
-          "led_sel_o": {
-            "direction": "O"
-          },
-          "btn_sel_o": {
-            "direction": "O"
-          },
-          "rdata_o": {
-            "direction": "O",
-            "left": "31",
-            "right": "0"
-          }
-        }
-      },
       "GPIO_Peripheral_0": {
         "vlnv": "xilinx.com:module_ref:GPIO_Peripheral:1.0",
         "ip_revision": "1",
@@ -447,12 +389,60 @@
             "left": "3",
             "right": "0"
           },
-          "led_rdata_o": {
+          "btn_rdata_o": {
             "direction": "O",
             "left": "31",
             "right": "0"
+          }
+        }
+      },
+      "MMIO_Address_Decoder_0": {
+        "vlnv": "xilinx.com:module_ref:MMIO_Address_Decoder:1.0",
+        "ip_revision": "1",
+        "xci_name": "UPG_2_0_0_MMIO_Address_Decoder_0_1",
+        "xci_path": "ip\\UPG_2_0_0_MMIO_Address_Decoder_0_1\\UPG_2_0_0_MMIO_Address_Decoder_0_1.xci",
+        "inst_hier_path": "MMIO_Address_Decoder_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "MMIO_Address_Decoder",
+          "boundary_crc": "0x0"
+        },
+        "ports": {
+          "addr_i": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
           },
-          "btn_rdata_o": {
+          "memwrite_i": {
+            "direction": "I"
+          },
+          "ram_rdata_i": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "btn_rdata_i": {
+            "direction": "I",
+            "left": "31",
+            "right": "0"
+          },
+          "ram_we_o": {
+            "direction": "O"
+          },
+          "led_we_o": {
+            "direction": "O"
+          },
+          "ram_sel_o": {
+            "direction": "O"
+          },
+          "led_sel_o": {
+            "direction": "O"
+          },
+          "btn_sel_o": {
+            "direction": "O"
+          },
+          "rdata_o": {
             "direction": "O",
             "left": "31",
             "right": "0"
@@ -489,12 +479,6 @@
         "ports": [
           "GPIO_Peripheral_0/led_o",
           "led_o_0"
-        ]
-      },
-      "GPIO_Peripheral_0_led_rdata_o": {
-        "ports": [
-          "GPIO_Peripheral_0/led_rdata_o",
-          "MMIO_Address_Decoder_0/led_rdata_i"
         ]
       },
       "MMIO_Address_Decoder_0_btn_sel_o": {
@@ -572,8 +556,8 @@
       "UPG_Memory_Interface_0_mem_addr_o": {
         "ports": [
           "UPG_Memory_Interface_0/mem_addr_o",
-          "MMIO_Address_Decoder_0/addr_i",
-          "Data_memory_bd_0/addr"
+          "Data_memory_bd_0/addr",
+          "MMIO_Address_Decoder_0/addr_i"
         ]
       },
       "UPG_Memory_Interface_0_mem_funct3_o": {
@@ -617,8 +601,8 @@
         "ports": [
           "clk_0",
           "UPG_Memory_Interface_0/clk",
-          "GPIO_Peripheral_0/clk_i",
-          "Data_memory_bd_0/clk"
+          "Data_memory_bd_0/clk",
+          "GPIO_Peripheral_0/clk_i"
         ]
       },
       "imm_ext_i_0_1": {

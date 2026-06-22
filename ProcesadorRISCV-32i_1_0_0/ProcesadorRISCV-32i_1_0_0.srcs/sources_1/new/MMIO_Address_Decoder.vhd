@@ -12,7 +12,6 @@ entity MMIO_Address_Decoder is
         addr_i       : in  STD_LOGIC_VECTOR(31 downto 0);
         memwrite_i   : in  STD_LOGIC;
         ram_rdata_i  : in  STD_LOGIC_VECTOR(31 downto 0);
-        led_rdata_i  : in  STD_LOGIC_VECTOR(31 downto 0);
         btn_rdata_i  : in  STD_LOGIC_VECTOR(31 downto 0);
         ram_we_o     : out STD_LOGIC;
         led_we_o     : out STD_LOGIC;
@@ -40,7 +39,6 @@ begin
     btn_sel_o <= btn_sel_s;
 
     rdata_o <= ram_rdata_i when ram_sel_s = '1' else
-               led_rdata_i when led_sel_s = '1' else
                btn_rdata_i when btn_sel_s = '1' else
                (others => '0');
 end Behavioral;

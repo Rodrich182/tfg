@@ -21,7 +21,7 @@ if ([string]::IsNullOrWhiteSpace($OutDir)) {
 }
 
 if ([string]::IsNullOrWhiteSpace($LinkerScript)) {
-    $LinkerScript = Join-Path $scriptRoot "riscv32i_harvard.ld"
+    $LinkerScript = Join-Path $scriptRoot "riscv32_link.ld"
 }
 
 if ([string]::IsNullOrWhiteSpace($Crt0)) {

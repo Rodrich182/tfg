@@ -263,7 +263,7 @@
         "has_run_ip_tcl": "true",
         "parameters": {
           "coefficient_file": {
-            "value": "../../../../../../firmware/build/firmware/fpga_four_stage_demo.coe"
+            "value": "../../../../../../firmware/build/firmware/tfg_mmio_minimo.coe"
           },
           "data_width": {
             "value": "32"

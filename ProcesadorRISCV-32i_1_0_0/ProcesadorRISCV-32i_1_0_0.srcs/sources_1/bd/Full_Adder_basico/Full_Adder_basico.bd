@@ -1,0 +1,134 @@
+{
+  "design": {
+    "design_info": {
+      "boundary_crc": "0x5E72F156D49F419C",
+      "device": "xc7a100tcsg324-1",
+      "gen_directory": "../../../../ProcesadorRISCV-32i_1_0_0.gen/sources_1/bd/Full_Adder_basico",
+      "name": "Full_Adder_basico",
+      "rev_ctrl_bd_flag": "RevCtrlBdOff",
+      "synth_flow_mode": "Hierarchical",
+      "tool_version": "2025.1",
+      "validated": "true"
+    },
+    "design_tree": {
+      "util_vector_logic_0": "",
+      "half_adder_2": "",
+      "half_adder_3": ""
+    },
+    "ports": {
+      "A": {
+        "direction": "I"
+      },
+      "B": {
+        "direction": "I"
+      },
+      "C": {
+        "direction": "I"
+      },
+      "Carry_out": {
+        "direction": "O",
+        "left": "0",
+        "right": "0",
+        "parameters": {
+          "PortType": {
+            "value": "undef",
+            "value_src": "ip_prop"
+          },
+          "PortType.PROP_SRC": {
+            "value": "false",
+            "value_src": "ip_prop"
+          }
+        }
+      },
+      "S": {
+        "direction": "O",
+        "left": "0",
+        "right": "0"
+      }
+    },
+    "components": {
+      "util_vector_logic_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "5",
+        "xci_name": "Full_Adder_basico_util_vector_logic_0_0",
+        "xci_path": "ip\\Full_Adder_basico_util_vector_logic_0_0\\Full_Adder_basico_util_vector_logic_0_0.xci",
+        "inst_hier_path": "util_vector_logic_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "or"
+          },
+          "C_SIZE": {
+            "value": "1"
+          }
+        }
+      },
+      "half_adder_2": {
+        "vlnv": "RodrigoPelayo:RISCV_utilities:half_adder:1.0",
+        "ip_revision": "2",
+        "xci_name": "Full_Adder_basico_half_adder_2_0",
+        "xci_path": "ip\\Full_Adder_basico_half_adder_2_0\\Full_Adder_basico_half_adder_2_0.xci",
+        "inst_hier_path": "half_adder_2",
+        "has_run_ip_tcl": "true"
+      },
+      "half_adder_3": {
+        "vlnv": "RodrigoPelayo:RISCV_utilities:half_adder:1.0",
+        "ip_revision": "2",
+        "xci_name": "Full_Adder_basico_half_adder_2_1",
+        "xci_path": "ip\\Full_Adder_basico_half_adder_2_1\\Full_Adder_basico_half_adder_2_1.xci",
+        "inst_hier_path": "half_adder_3",
+        "has_run_ip_tcl": "true"
+      }
+    },
+    "nets": {
+      "A_2": {
+        "ports": [
+          "A",
+          "half_adder_2/A"
+        ]
+      },
+      "B_1": {
+        "ports": [
+          "B",
+          "half_adder_2/B"
+        ]
+      },
+      "C_1": {
+        "ports": [
+          "C",
+          "half_adder_3/B"
+        ]
+      },
+      "half_adder_2_Carry": {
+        "ports": [
+          "half_adder_2/Carry",
+          "util_vector_logic_0/Op1"
+        ]
+      },
+      "half_adder_2_SUM": {
+        "ports": [
+          "half_adder_2/SUM",
+          "half_adder_3/A"
+        ]
+      },
+      "half_adder_3_Carry": {
+        "ports": [
+          "half_adder_3/Carry",
+          "util_vector_logic_0/Op2"
+        ]
+      },
+      "half_adder_3_SUM": {
+        "ports": [
+          "half_adder_3/SUM",
+          "S"
+        ]
+      },
+      "util_vector_logic_0_Res": {
+        "ports": [
+          "util_vector_logic_0/Res",
+          "Carry_out"
+        ]
+      }
+    }
+  }
+}

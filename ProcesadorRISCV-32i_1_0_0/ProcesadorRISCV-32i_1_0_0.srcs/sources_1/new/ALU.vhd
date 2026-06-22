@@ -27,17 +27,34 @@ end ALU;
 
 architecture Behavioral of ALU is
     signal res_temp : std_logic_vector(DATA_WIDTH - 1 downto 0);
+    signal adder_res  : std_logic_vector(31 downto 0);
+    component Full_Adder_32bits_wrapper is
+        port (
+            OP1 : in  std_logic_vector(31 downto 0);
+            OP2 : in  std_logic_vector(31 downto 0);
+            S   : out std_logic_vector(31 downto 0)
+        );
+    end component;
+    
 begin
+
+    full_adder_inst : Full_Adder_32bits_wrapper
+        port map (
+            OP1 => in1,
+            OP2 => in2,
+            S   => adder_res
+        );
+        
     lt  <= '1' when signed(in1)   < signed(in2)   else '0';
     ltu <= '1' when unsigned(in1) < unsigned(in2) else '0';
 
-    process (in1, in2, op)
+    process (in1, in2, op, adder_res)
     begin
         res_temp <= (others => '0');
 
         case op is
             when ALUCTRL_ADD =>
-                res_temp <= std_logic_vector(signed(in1) + signed(in2));
+                res_temp <= adder_res;
             when ALUCTRL_SUB =>
                 res_temp <= std_logic_vector(signed(in1) - signed(in2));
             when ALUCTRL_SLL =>

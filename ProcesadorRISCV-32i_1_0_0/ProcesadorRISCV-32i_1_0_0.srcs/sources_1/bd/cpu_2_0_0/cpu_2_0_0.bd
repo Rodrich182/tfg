@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xE7A899F31708D159",
+      "boundary_crc": "0xC1AD80C2D02527C",
       "device": "xc7a100tcsg324-1",
       "gen_directory": "../../../../ProcesadorRISCV-32i_1_0_0.gen/sources_1/bd/cpu_2_0_0",
       "name": "cpu_2_0_0",
@@ -13,54 +13,31 @@
     "design_tree": {
       "UC_2_0_0_0": "",
       "UPG_2_0_0_0": "",
-      "xlslice_0": ""
+      "xlslice_0": "",
+      "clk_wiz_0": "",
+      "reset_inv_0": ""
     },
     "ports": {
-      "store_data_dbg_o_0_0": {
-        "direction": "O",
-        "left": "31",
-        "right": "0"
-      },
       "led": {
         "direction": "O",
         "left": "3",
         "right": "0"
-      },
-      "led_sel_o_0_0": {
-        "direction": "O"
-      },
-      "ram_sel_o_0_0": {
-        "direction": "O"
-      },
-      "btn_sel_o_0_0": {
-        "direction": "O"
       },
       "btn": {
         "direction": "I",
         "left": "3",
         "right": "0"
       },
-      "halted_o_0_0": {
-        "direction": "O"
-      },
-      "resume_pulse_o_0_0": {
-        "direction": "O"
-      },
-      "CLK100MHZ": {
+      "sys_clock": {
         "type": "clk",
         "direction": "I",
         "parameters": {
-          "ASSOCIATED_RESET": {
-            "value": "ck_rst",
-            "value_src": "default"
-          },
           "CLK_DOMAIN": {
-            "value": "cpu_2_0_0_clk_0_0",
+            "value": "cpu_2_0_0_sys_clock",
             "value_src": "default"
           },
           "FREQ_HZ": {
-            "value": "100000000",
-            "value_src": "default"
+            "value": "100000000"
           },
           "FREQ_TOLERANCE_HZ": {
             "value": "0",
@@ -71,8 +48,7 @@
             "value_src": "default"
           },
           "PHASE": {
-            "value": "0.0",
-            "value_src": "default"
+            "value": "0.0"
           }
         }
       },
@@ -85,8 +61,7 @@
             "value_src": "default"
           },
           "POLARITY": {
-            "value": "ACTIVE_LOW",
-            "value_src": "default"
+            "value": "ACTIVE_LOW"
           }
         }
       }
@@ -129,16 +104,16 @@
             "direction": "I",
             "parameters": {
               "ASSOCIATED_RESET": {
-                "value": "rst_0:rst_0_0:ck_rst",
+                "value": "rst_0",
                 "value_src": "strong"
               },
               "CLK_DOMAIN": {
-                "value": "cpu_2_0_0_clk_0_0",
-                "value_src": "default_prop"
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
               },
               "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "default_prop"
+                "value": "50000000",
+                "value_src": "ip_prop"
               },
               "FREQ_TOLERANCE_HZ": {
                 "value": "0",
@@ -150,7 +125,7 @@
               },
               "PHASE": {
                 "value": "0.0",
-                "value_src": "default_prop"
+                "value_src": "ip_prop"
               }
             }
           },
@@ -163,8 +138,8 @@
                 "value_src": "strong"
               },
               "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "default_prop"
+                "value": "ACTIVE_HIGH",
+                "value_src": "ip_prop"
               }
             }
           },
@@ -245,7 +220,7 @@
         "variant_info": {
           "UC_2_0_0.bd": {
             "scoped_diagram": "UC_2_0_0_inst_0.bd",
-            "design_checksum": "0x8E3496ACDFCDFF62",
+            "design_checksum": "0x313C3ADDFCDFF62",
             "ref_name": "UC_2_0_0",
             "ref_subinst_path": "cpu_2_0_0_UC_2_0_0_0",
             "ref_type": "Block Design",
@@ -329,16 +304,16 @@
             "direction": "I",
             "parameters": {
               "ASSOCIATED_RESET": {
-                "value": "rst_0:rst_0_0:ck_rst",
+                "value": "rst_0",
                 "value_src": "strong"
               },
               "CLK_DOMAIN": {
-                "value": "cpu_2_0_0_clk_0_0",
-                "value_src": "default_prop"
+                "value": "/clk_wiz_0_clk_out1",
+                "value_src": "ip_prop"
               },
               "FREQ_HZ": {
-                "value": "100000000",
-                "value_src": "default_prop"
+                "value": "50000000",
+                "value_src": "ip_prop"
               },
               "FREQ_TOLERANCE_HZ": {
                 "value": "0",
@@ -350,7 +325,7 @@
               },
               "PHASE": {
                 "value": "0.0",
-                "value_src": "default_prop"
+                "value_src": "ip_prop"
               }
             }
           },
@@ -373,8 +348,8 @@
                 "value_src": "strong"
               },
               "POLARITY": {
-                "value": "ACTIVE_LOW",
-                "value_src": "default_prop"
+                "value": "ACTIVE_HIGH",
+                "value_src": "ip_prop"
               }
             }
           },
@@ -422,7 +397,7 @@
         "variant_info": {
           "UPG_2_0_0.bd": {
             "scoped_diagram": "UPG_2_0_0_inst_0.bd",
-            "design_checksum": "0x30DFB2DD2DB4E7BC",
+            "design_checksum": "0xA5B9A3AF2DB4E7BC",
             "ref_name": "UPG_2_0_0",
             "ref_subinst_path": "cpu_2_0_0_UPG_2_0_0_0",
             "ref_type": "Block Design",
@@ -444,6 +419,50 @@
           },
           "DIN_WIDTH": {
             "value": "4"
+          }
+        }
+      },
+      "clk_wiz_0": {
+        "vlnv": "xilinx.com:ip:clk_wiz:6.0",
+        "ip_revision": "16",
+        "xci_name": "cpu_2_0_0_clk_wiz_0_0",
+        "xci_path": "ip\\cpu_2_0_0_clk_wiz_0_0\\cpu_2_0_0_clk_wiz_0_0.xci",
+        "inst_hier_path": "clk_wiz_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "CLKOUT1_JITTER": {
+            "value": "151.636"
+          },
+          "CLKOUT1_REQUESTED_OUT_FREQ": {
+            "value": "50.000"
+          },
+          "CLK_IN1_BOARD_INTERFACE": {
+            "value": "sys_clock"
+          },
+          "MMCM_CLKOUT0_DIVIDE_F": {
+            "value": "20.000"
+          },
+          "RESET_BOARD_INTERFACE": {
+            "value": "reset"
+          },
+          "USE_BOARD_FLOW": {
+            "value": "true"
+          }
+        }
+      },
+      "reset_inv_0": {
+        "vlnv": "xilinx.com:ip:util_vector_logic:2.0",
+        "ip_revision": "5",
+        "xci_name": "cpu_2_0_0_reset_inv_0_0",
+        "xci_path": "ip\\cpu_2_0_0_reset_inv_0_0\\cpu_2_0_0_reset_inv_0_0.xci",
+        "inst_hier_path": "reset_inv_0",
+        "has_run_ip_tcl": "true",
+        "parameters": {
+          "C_OPERATION": {
+            "value": "not"
+          },
+          "C_SIZE": {
+            "value": "1"
           }
         }
       }
@@ -479,12 +498,6 @@
           "UPG_2_0_0_0/SrcASelect_0"
         ]
       },
-      "UC_2_0_0_0_halted_o_0": {
-        "ports": [
-          "UC_2_0_0_0/halted_o_0",
-          "halted_o_0_0"
-        ]
-      },
       "UC_2_0_0_0_imm_ext_o_0": {
         "ports": [
           "UC_2_0_0_0/imm_ext_o_0",
@@ -515,34 +528,16 @@
           "UPG_2_0_0_0/resultSrc_0"
         ]
       },
-      "UC_2_0_0_0_resume_pulse_o_0": {
-        "ports": [
-          "UC_2_0_0_0/resume_pulse_o_0",
-          "resume_pulse_o_0_0"
-        ]
-      },
       "UPG_2_0_0_0_alu_res_o_0": {
         "ports": [
           "UPG_2_0_0_0/alu_res_o_0",
           "UC_2_0_0_0/alu_res_i_0"
         ]
       },
-      "UPG_2_0_0_0_btn_sel_o_0": {
-        "ports": [
-          "UPG_2_0_0_0/btn_sel_o_0",
-          "btn_sel_o_0_0"
-        ]
-      },
       "UPG_2_0_0_0_led_o_0": {
         "ports": [
           "UPG_2_0_0_0/led_o_0",
           "led"
-        ]
-      },
-      "UPG_2_0_0_0_led_sel_o_0": {
-        "ports": [
-          "UPG_2_0_0_0/led_sel_o_0",
-          "led_sel_o_0_0"
         ]
       },
       "UPG_2_0_0_0_lt_o_0": {
@@ -555,18 +550,6 @@
         "ports": [
           "UPG_2_0_0_0/ltu_o_0",
           "UC_2_0_0_0/ltu_i_0"
-        ]
-      },
-      "UPG_2_0_0_0_ram_sel_o_0": {
-        "ports": [
-          "UPG_2_0_0_0/ram_sel_o_0",
-          "ram_sel_o_0_0"
-        ]
-      },
-      "UPG_2_0_0_0_store_data_dbg_o_0": {
-        "ports": [
-          "UPG_2_0_0_0/store_data_dbg_o_0",
-          "store_data_dbg_o_0_0"
         ]
       },
       "UPG_2_0_0_0_zero_o_0": {
@@ -584,9 +567,23 @@
       },
       "clk_0_0_1": {
         "ports": [
-          "CLK100MHZ",
+          "clk_wiz_0/clk_out1",
           "UC_2_0_0_0/clk_0",
           "UPG_2_0_0_0/clk_0"
+        ]
+      },
+      "reset_1": {
+        "ports": [
+          "ck_rst",
+          "reset_inv_0/Op1"
+        ]
+      },
+      "reset_inv_0_Res": {
+        "ports": [
+          "reset_inv_0/Res",
+          "clk_wiz_0/reset",
+          "UC_2_0_0_0/rst_0",
+          "UPG_2_0_0_0/rst_0"
         ]
       },
       "rs1_addr_i_0_1": {
@@ -601,11 +598,10 @@
           "UPG_2_0_0_0/rs2_addr_i_0"
         ]
       },
-      "rst_0_0_1": {
+      "sys_clock_1": {
         "ports": [
-          "ck_rst",
-          "UC_2_0_0_0/rst_0",
-          "UPG_2_0_0_0/rst_0"
+          "sys_clock",
+          "clk_wiz_0/clk_in1"
         ]
       },
       "xlslice_0_Dout": {

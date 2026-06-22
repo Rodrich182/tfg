@@ -4,7 +4,7 @@
 <!-- Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.                   -->
 <!-- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.   -->
 
-<Project Product="Vivado" Version="7" Minor="70" Path="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.xpr">
+<Project Product="Vivado" Version="7" Minor="70" Path="R:/ProcesadorRISCV-32i_1_0_0.xpr">
   <DefaultLaunch Dir="$PRUNDIR"/>
   <Configuration>
     <Option Name="Id" Val="f8dff963dcd74ca69508857842e9df57"/>
@@ -49,6 +49,7 @@
     <Option Name="ActiveSimSet" Val="sim_1"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
     <Option Name="ProjectType" Val="Default"/>
+    <Option Name="IPRepoPath" Val="$PPRDIR/../../../../../../../../ip_repo"/>
     <Option Name="IPOutputRepo" Val="$PCACHEDIR/ip"/>
     <Option Name="IPDefaultOutputPath" Val="$PGENDIR/sources_1"/>
     <Option Name="IPCachePermission" Val="read"/>
@@ -61,20 +62,20 @@
     <Option Name="IPStaticSourceDir" Val="$PIPUSERFILESDIR/ipstatic"/>
     <Option Name="EnableBDX" Val="FALSE"/>
     <Option Name="DSABoardId" Val="arty-a7-100"/>
-    <Option Name="WTXSimLaunchSim" Val="7"/>
+    <Option Name="WTXSimLaunchSim" Val="67"/>
     <Option Name="WTModelSimLaunchSim" Val="0"/>
     <Option Name="WTQuestaLaunchSim" Val="0"/>
     <Option Name="WTIesLaunchSim" Val="0"/>
     <Option Name="WTVcsLaunchSim" Val="0"/>
     <Option Name="WTRivieraLaunchSim" Val="0"/>
     <Option Name="WTActivehdlLaunchSim" Val="0"/>
-    <Option Name="WTXSimExportSim" Val="8"/>
-    <Option Name="WTModelSimExportSim" Val="8"/>
-    <Option Name="WTQuestaExportSim" Val="8"/>
+    <Option Name="WTXSimExportSim" Val="40"/>
+    <Option Name="WTModelSimExportSim" Val="40"/>
+    <Option Name="WTQuestaExportSim" Val="40"/>
     <Option Name="WTIesExportSim" Val="0"/>
     <Option Name="WTVcsExportSim" Val="0"/>
-    <Option Name="WTRivieraExportSim" Val="8"/>
-    <Option Name="WTActivehdlExportSim" Val="8"/>
+    <Option Name="WTRivieraExportSim" Val="40"/>
+    <Option Name="WTActivehdlExportSim" Val="40"/>
     <Option Name="GenerateIPUpgradeLog" Val="TRUE"/>
     <Option Name="XSimRadix" Val="hex"/>
     <Option Name="XSimTimeUnit" Val="ns"/>
@@ -92,12 +93,6 @@
   <FileSets Version="1" Minor="32">
     <FileSet Name="sources_1" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
       <Filter Type="Srcs"/>
-      <File Path="$PSRCDIR/sources_1/new/Data_memory_bd.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PSRCDIR/sources_1/new/CONSTANTS.vhd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -105,36 +100,6 @@
         </FileInfo>
       </File>
       <File Path="$PSRCDIR/sources_1/new/ISA_CONSTANTS.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/ALU.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/Register_Bank.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/UPG_Memory_Interface.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/MMIO_Address_Decoder.vhd">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PSRCDIR/sources_1/new/GPIO_Peripheral.vhd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -176,6 +141,55 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sources_1/new/Data_memory_bd.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/bd/Full_Adder_32bits/Full_Adder_32bits.bd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/ALU.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PGENDIR/sources_1/bd/Full_Adder_32bits/hdl/Full_Adder_32bits_wrapper.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/Register_Bank.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/UPG_Memory_Interface.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/GPIO_Peripheral.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/new/MMIO_Address_Decoder.vhd">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sources_1/bd/cpu_2_0_0/cpu_2_0_0.bd">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
@@ -210,12 +224,6 @@
           <Proxy FileSetName="UC_2_0_0_dist_mem_gen_0_0"/>
         </CompFileExtendedInfo>
       </File>
-      <File Path="$PPRDIR/../TFG/build/firmware/fpga_defense_sequence_demo.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PSRCDIR/sources_1/bd/UPG_2_0_0/UPG_2_0_0.bd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
@@ -229,14 +237,71 @@
         <CompFileExtendedInfo CompFileName="UPG_2_0_0.bd" FileRelPathName="ip/UPG_2_0_0_GPIO_Peripheral_0_0/UPG_2_0_0_GPIO_Peripheral_0_0.xci">
           <Proxy FileSetName="UPG_2_0_0_GPIO_Peripheral_0_0"/>
         </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="UPG_2_0_0.bd" FileRelPathName="ip/UPG_2_0_0_MMIO_Address_Decoder_0_0/UPG_2_0_0_MMIO_Address_Decoder_0_0.xci">
-          <Proxy FileSetName="UPG_2_0_0_MMIO_Address_Decoder_0_0"/>
-        </CompFileExtendedInfo>
         <CompFileExtendedInfo CompFileName="UPG_2_0_0.bd" FileRelPathName="ip/UPG_2_0_0_UPG_Memory_Interface_0_0/UPG_2_0_0_UPG_Memory_Interface_0_0.xci">
           <Proxy FileSetName="UPG_2_0_0_UPG_Memory_Interface_0_0"/>
         </CompFileExtendedInfo>
       </File>
-      <File Path="$PPRDIR/firmware/build/firmware/fpga_four_stage_demo.coe">
+      <File Path="$PSRCDIR/sources_1/bd/half_adder/half_adder.bd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sources_1/bd/Full_Adder_basico/Full_Adder_basico.bd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../../../../../../../../../../../../../firmware/build/firmware/tfg_mmio_explicacion.coe">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../../../../../../../../../firmware/build/firmware/tfg_mmio_explicacion.coe">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PGENDIR/sources_1/bd/half_adder/hdl/half_adder_wrapper.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PGENDIR/sources_1/bd/Full_Adder_basico/hdl/Full_Adder_basico_wrapper.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../../../../../../../../../firmware/build/firmware/rv32i_instruction_selfcheck.coe">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../../../../../firmware/build/firmware/rv32i_instruction_selfcheck.coe">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../../../../../firmware/build/firmware/tfg_mmio_minimo.coe">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../firmware/build/firmware/tfg_mmio_minimo.coe">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -251,7 +316,7 @@
       <Filter Type="Constrs"/>
       <File Path="$PSRCDIR/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../TFG/TFG.srcs/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc"/>
+          <Attr Name="ImportPath" Val="$PPRDIR/../../../../../../../../../../../../../../../../../TFG/TFG.srcs/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc"/>
           <Attr Name="ImportTime" Val="1776266306"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -263,18 +328,262 @@
     </FileSet>
     <FileSet Name="sim_1" Type="SimulationSrcs" RelSrcDir="$PSRCDIR/sim_1" RelGenDir="$PGENDIR/sim_1">
       <Filter Type="Srcs"/>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck.vhd">
+        <FileInfo SFType="VHDL2008">
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1780153671"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_mmio_address_decoder_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_mmio_address_decoder_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_gpio_peripheral_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_gpio_peripheral_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_rv32i_vectors_pkg.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_rv32i_vectors_pkg.vhd"/>
+          <Attr Name="ImportTime" Val="1781545119"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_sys_cpu_2_0_0_wrapper_instr_selfcheck.vhd">
+        <FileInfo SFType="VHDL2008">
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_sys_cpu_2_0_0_wrapper_instr_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1781546090"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/new/tb_full_adder_32_bits.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_full_adder_1bit_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_unit_full_adder_1bit_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1781540652"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_half_adder_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_unit_half_adder_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1781540652"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/sim_buttons_demo.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/sim_buttons_demo.vhd"/>
+          <Attr Name="ImportTime" Val="1777881777"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/new/sim.vhd">
+        <FileInfo RelPath="sim.vhd">
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <File Path="$PSRCDIR/sim_1/imports/new/sim.vhd">
         <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
           <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/sim.vhd"/>
           <Attr Name="ImportTime" Val="1777152058"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
+      <File Path="$PSRCDIR/sim_1/new/sim_buttons_demo.vhd">
+        <FileInfo RelPath="sim_buttons_demo.vhd">
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_bd_uc_2_0_0_wave.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_bd_uc_2_0_0_wave.vhd"/>
+          <Attr Name="ImportTime" Val="1779488965"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_sys_cpu_2_0_0_wrapper_buttons_demo_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_sys_cpu_2_0_0_wrapper_buttons_demo_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488965"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_sys_cpu_2_0_0_wrapper_wave.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_sys_cpu_2_0_0_wrapper_wave.vhd"/>
+          <Attr Name="ImportTime" Val="1779488965"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_alu_decoder_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_alu_decoder_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_alu_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_alu_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_data_memory_bd_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_data_memory_bd_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_main_control_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_main_control_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_pc_resume_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_pc_resume_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_register_bank_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_register_bank_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_sign_extend_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_sign_extend_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_upg_memory_interface_selfcheck.vhd">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_upg_memory_interface_selfcheck.vhd"/>
+          <Attr Name="ImportTime" Val="1779488873"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/half_adder/ip/half_adder_util_vector_logic_0_0/sim/half_adder_util_vector_logic_0_0.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/half_adder/ip/half_adder_util_vector_logic_0_2/sim/half_adder_util_vector_logic_0_2.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_clk_wiz_0_0/cpu_2_0_0_clk_wiz_0_0.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_clk_wiz_0_0/cpu_2_0_0_clk_wiz_0_0_clk_wiz.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_reset_inv_0_0/sim/cpu_2_0_0_reset_inv_0_0.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PIPUSERFILESDIR/bd/UC_2_0_0_inst_0/ip/UC_2_0_0_inst_0_dist_mem_gen_0_0/sim/UC_2_0_0_inst_0_dist_mem_gen_0_0.v">
+        <FileInfo>
+          <Attr Name="AutoDisabled" Val="1"/>
+          <Attr Name="UsedIn" Val="synthesis"/>
+          <Attr Name="UsedIn" Val="implementation"/>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
+      <File Path="$PPRDIR/../../../../tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck_behav.wcfg">
+        <FileInfo>
+          <Attr Name="UsedIn" Val="simulation"/>
+        </FileInfo>
+      </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
-        <Option Name="TopModule" Val="sim"/>
-        <Option Name="TopLib" Val="xil_defaultlib"/>
+        <Option Name="TopModule" Val="tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck"/>
         <Option Name="TransportPathDelay" Val="0"/>
         <Option Name="TransportIntDelay" Val="0"/>
         <Option Name="SelectedSimModel" Val="rtl"/>
@@ -283,6 +592,7 @@
         <Option Name="PamSignalDriverFile" Val="xil_bypass_driver"/>
         <Option Name="PamPseudoTop" Val="pseudo_tb"/>
         <Option Name="SrcSet" Val="sources_1"/>
+        <Option Name="XSimWcfgFile" Val="$PPRDIR/../../../../tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck_behav.wcfg"/>
         <Option Name="CosimPdi" Val=""/>
         <Option Name="CosimPlatform" Val=""/>
         <Option Name="CosimElf" Val=""/>
@@ -303,42 +613,6 @@
         <Option Name="TopAutoSet" Val="TRUE"/>
       </Config>
     </FileSet>
-    <FileSet Name="UC_2_0_0_UC_core_resume_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_UC_core_resume_0_0" RelGenDir="$PGENDIR/UC_2_0_0_UC_core_resume_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UC_2_0_0_UC_core_resume_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UC_2_0_0_dist_mem_gen_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_dist_mem_gen_0_0" RelGenDir="$PGENDIR/UC_2_0_0_dist_mem_gen_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UC_2_0_0_dist_mem_gen_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UPG_2_0_0_Data_memory_bd_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_Data_memory_bd_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_Data_memory_bd_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UPG_2_0_0_Data_memory_bd_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UPG_2_0_0_UPG_Memory_Interface_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_UPG_Memory_Interface_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_UPG_Memory_Interface_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UPG_2_0_0_UPG_Memory_Interface_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UPG_2_0_0_MMIO_Address_Decoder_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_MMIO_Address_Decoder_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_MMIO_Address_Decoder_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UPG_2_0_0_MMIO_Address_Decoder_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UPG_2_0_0_GPIO_Peripheral_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_GPIO_Peripheral_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_GPIO_Peripheral_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UPG_2_0_0_GPIO_Peripheral_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="UC_2_0_0_inst_0" Type="BlockSrcs" RelSrcDir="$PGENDIR/sources_1/bd/cpu_2_0_0/bd/UC_2_0_0_inst_0" RelGenDir="$PGENDIR/sources_1/bd/cpu_2_0_0/bd/UC_2_0_0_inst_0">
       <File Path="$PGENDIR/sources_1/bd/cpu_2_0_0/bd/UC_2_0_0_inst_0/UC_2_0_0_inst_0.bd">
         <FileInfo>
@@ -349,9 +623,6 @@
         </FileInfo>
         <CompFileExtendedInfo CompFileName="UC_2_0_0_inst_0.bd" FileRelPathName="ip/UC_2_0_0_inst_0_UC_core_resume_0_0/UC_2_0_0_inst_0_UC_core_resume_0_0.xci">
           <Proxy FileSetName="UC_2_0_0_inst_0_UC_core_resume_0_0"/>
-        </CompFileExtendedInfo>
-        <CompFileExtendedInfo CompFileName="UC_2_0_0_inst_0.bd" FileRelPathName="ip/UC_2_0_0_inst_0_dist_mem_gen_0_0/UC_2_0_0_inst_0_dist_mem_gen_0_0.xci">
-          <Proxy FileSetName="UC_2_0_0_inst_0_dist_mem_gen_0_0"/>
         </CompFileExtendedInfo>
       </File>
       <Config>
@@ -385,6 +656,42 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
+    <FileSet Name="UPG_2_0_0_Data_memory_bd_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_Data_memory_bd_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_Data_memory_bd_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UPG_2_0_0_Data_memory_bd_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="UPG_2_0_0_UPG_Memory_Interface_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_UPG_Memory_Interface_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_UPG_Memory_Interface_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UPG_2_0_0_UPG_Memory_Interface_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="UPG_2_0_0_GPIO_Peripheral_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_GPIO_Peripheral_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_GPIO_Peripheral_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UPG_2_0_0_GPIO_Peripheral_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="UC_2_0_0_UC_core_resume_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_UC_core_resume_0_0" RelGenDir="$PGENDIR/UC_2_0_0_UC_core_resume_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UC_2_0_0_UC_core_resume_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="UC_2_0_0_dist_mem_gen_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_dist_mem_gen_0_0" RelGenDir="$PGENDIR/UC_2_0_0_dist_mem_gen_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UC_2_0_0_dist_mem_gen_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
+    <FileSet Name="UC_2_0_0_inst_0_UC_core_resume_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_inst_0_UC_core_resume_0_0" RelGenDir="$PGENDIR/UC_2_0_0_inst_0_UC_core_resume_0_0">
+      <Config>
+        <Option Name="TopModule" Val="UC_2_0_0_inst_0_UC_core_resume_0_0"/>
+        <Option Name="UseBlackboxStub" Val="1"/>
+      </Config>
+    </FileSet>
     <FileSet Name="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_inst_0_Data_memory_bd_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_inst_0_Data_memory_bd_0_0">
       <Config>
         <Option Name="TopModule" Val="UPG_2_0_0_inst_0_Data_memory_bd_0_0"/>
@@ -397,27 +704,15 @@
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
     <FileSet Name="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0">
       <Config>
         <Option Name="TopModule" Val="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
-    <FileSet Name="UC_2_0_0_inst_0_UC_core_resume_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_inst_0_UC_core_resume_0_0" RelGenDir="$PGENDIR/UC_2_0_0_inst_0_UC_core_resume_0_0">
+    <FileSet Name="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" RelGenDir="$PGENDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0">
       <Config>
-        <Option Name="TopModule" Val="UC_2_0_0_inst_0_UC_core_resume_0_0"/>
-        <Option Name="UseBlackboxStub" Val="1"/>
-      </Config>
-    </FileSet>
-    <FileSet Name="UC_2_0_0_inst_0_dist_mem_gen_0_0" Type="BlockSrcs" RelSrcDir="$PSRCDIR/UC_2_0_0_inst_0_dist_mem_gen_0_0" RelGenDir="$PGENDIR/UC_2_0_0_inst_0_dist_mem_gen_0_0">
-      <Config>
-        <Option Name="TopModule" Val="UC_2_0_0_inst_0_dist_mem_gen_0_0"/>
+        <Option Name="TopModule" Val="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0"/>
         <Option Name="UseBlackboxStub" Val="1"/>
       </Config>
     </FileSet>
@@ -451,26 +746,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UC_2_0_0_UC_core_resume_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_UC_core_resume_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_UC_core_resume_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_UC_core_resume_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UC_2_0_0_dist_mem_gen_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_dist_mem_gen_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_dist_mem_gen_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="UPG_2_0_0_Data_memory_bd_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_Data_memory_bd_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_Data_memory_bd_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_Data_memory_bd_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_Data_memory_bd_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_Data_memory_bd_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
@@ -491,16 +766,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_MMIO_Address_Decoder_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_MMIO_Address_Decoder_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_MMIO_Address_Decoder_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_MMIO_Address_Decoder_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_MMIO_Address_Decoder_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="UPG_2_0_0_GPIO_Peripheral_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_GPIO_Peripheral_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_GPIO_Peripheral_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_GPIO_Peripheral_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_GPIO_Peripheral_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
@@ -511,9 +776,11 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="UC_2_0_0_UC_core_resume_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_UC_core_resume_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_UC_core_resume_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_UC_core_resume_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -521,29 +788,11 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="UC_2_0_0_dist_mem_gen_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_dist_mem_gen_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_dist_mem_gen_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
-        <Step Id="synth_design"/>
-      </Strategy>
-      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -553,7 +802,9 @@
     </Run>
     <Run Id="UC_2_0_0_inst_0_UC_core_resume_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_inst_0_UC_core_resume_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_inst_0_UC_core_resume_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_inst_0_UC_core_resume_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_UC_core_resume_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_UC_core_resume_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -561,9 +812,47 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UC_2_0_0_inst_0_dist_mem_gen_0_0_synth_1" Type="Ft3:Synth" SrcSet="UC_2_0_0_inst_0_dist_mem_gen_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_inst_0_dist_mem_gen_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UC_2_0_0_inst_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_dist_mem_gen_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_dist_mem_gen_0_0_synth_1" ParallelReportGen="true">
+    <Run Id="UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025"/>
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
+        <Step Id="synth_design"/>
+      </Strategy>
+      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
+      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
+        <Step Id="synth_design"/>
+      </Strategy>
+      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
+      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
+        <Step Id="synth_design"/>
+      </Strategy>
+      <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
+      <ReportStrategy Name="Vivado Synthesis Default Reports" Flow="Vivado Synthesis 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" Type="Ft3:Synth" SrcSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Description="Vivado Synthesis Defaults" AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" Dir="$PRUNDIR/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="true" IsChild="false" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Synthesis Defaults" Flow="Vivado Synthesis 2025">
+          <Desc>Vivado Synthesis Defaults</Desc>
+        </StratHandle>
         <Step Id="synth_design"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
@@ -585,40 +874,6 @@
         <Step Id="write_bitstream"/>
       </Strategy>
       <GeneratedRun Dir="$PRUNDIR" File="gen_run.xml"/>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UC_2_0_0_UC_core_resume_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_UC_core_resume_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_UC_core_resume_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UC_2_0_0_dist_mem_gen_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_dist_mem_gen_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
       <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
@@ -657,23 +912,6 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_MMIO_Address_Decoder_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_MMIO_Address_Decoder_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_MMIO_Address_Decoder_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_MMIO_Address_Decoder_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
     <Run Id="UPG_2_0_0_GPIO_Peripheral_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_GPIO_Peripheral_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_GPIO_Peripheral_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_GPIO_Peripheral_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
         <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
@@ -691,9 +929,11 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="UC_2_0_0_UC_core_resume_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_UC_core_resume_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_UC_core_resume_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_UC_core_resume_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -708,43 +948,11 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="UC_2_0_0_dist_mem_gen_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_dist_mem_gen_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_dist_mem_gen_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
-        <Step Id="init_design"/>
-        <Step Id="opt_design"/>
-        <Step Id="power_opt_design"/>
-        <Step Id="place_design"/>
-        <Step Id="post_place_power_opt_design"/>
-        <Step Id="phys_opt_design"/>
-        <Step Id="route_design"/>
-        <Step Id="post_route_phys_opt_design"/>
-        <Step Id="write_bitstream"/>
-      </Strategy>
-      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
-      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
-      <RQSFiles/>
-    </Run>
-    <Run Id="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" ParallelReportGen="true">
-      <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -761,7 +969,9 @@
     </Run>
     <Run Id="UC_2_0_0_inst_0_UC_core_resume_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_inst_0_UC_core_resume_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_inst_0_UC_core_resume_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_UC_core_resume_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_UC_core_resume_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
@@ -776,9 +986,68 @@
       <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
       <RQSFiles/>
     </Run>
-    <Run Id="UC_2_0_0_inst_0_dist_mem_gen_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UC_2_0_0_inst_0_dist_mem_gen_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UC_2_0_0_inst_0_dist_mem_gen_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_dist_mem_gen_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UC_2_0_0_inst_0_dist_mem_gen_0_0_impl_1" ParallelReportGen="true">
+    <Run Id="UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_Data_memory_bd_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_Data_memory_bd_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_Data_memory_bd_0_0_impl_1" ParallelReportGen="true">
       <Strategy Version="1" Minor="2">
-        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025"/>
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
+        <Step Id="init_design"/>
+        <Step Id="opt_design"/>
+        <Step Id="power_opt_design"/>
+        <Step Id="place_design"/>
+        <Step Id="post_place_power_opt_design"/>
+        <Step Id="phys_opt_design"/>
+        <Step Id="route_design"/>
+        <Step Id="post_route_phys_opt_design"/>
+        <Step Id="write_bitstream"/>
+      </Strategy>
+      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_UPG_Memory_Interface_0_0_impl_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
+        <Step Id="init_design"/>
+        <Step Id="opt_design"/>
+        <Step Id="power_opt_design"/>
+        <Step Id="place_design"/>
+        <Step Id="post_place_power_opt_design"/>
+        <Step Id="phys_opt_design"/>
+        <Step Id="route_design"/>
+        <Step Id="post_route_phys_opt_design"/>
+        <Step Id="write_bitstream"/>
+      </Strategy>
+      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_GPIO_Peripheral_0_0_impl_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
+        <Step Id="init_design"/>
+        <Step Id="opt_design"/>
+        <Step Id="power_opt_design"/>
+        <Step Id="place_design"/>
+        <Step Id="post_place_power_opt_design"/>
+        <Step Id="phys_opt_design"/>
+        <Step Id="route_design"/>
+        <Step Id="post_route_phys_opt_design"/>
+        <Step Id="write_bitstream"/>
+      </Strategy>
+      <ReportStrategy Name="Vivado Implementation Default Reports" Flow="Vivado Implementation 2025"/>
+      <Report Name="ROUTE_DESIGN.REPORT_METHODOLOGY" Enabled="1"/>
+      <RQSFiles/>
+    </Run>
+    <Run Id="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" Type="Ft2:EntireDesign" Part="xc7a100tcsg324-1" ConstrsSet="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0" Description="Default settings for Implementation." AutoIncrementalCheckpoint="false" WriteIncrSynthDcp="false" SynthRun="UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_synth_1" IncludeInArchive="false" IsChild="false" GenFullBitstream="true" AutoIncrementalDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" AutoRQSDir="$PSRCDIR/utils_1/imports/UPG_2_0_0_inst_0_MMIO_Address_Decoder_0_0_impl_1" ParallelReportGen="true">
+      <Strategy Version="1" Minor="2">
+        <StratHandle Name="Vivado Implementation Defaults" Flow="Vivado Implementation 2025">
+          <Desc>Default settings for Implementation.</Desc>
+        </StratHandle>
         <Step Id="init_design"/>
         <Step Id="opt_design"/>
         <Step Id="power_opt_design"/>
