@@ -1,16 +1,31 @@
-# Old/local projects not intended for the public repository.
-TFG/
-Proc_FPGA_top2/
+# Local folders that are not part of the public project
+/TFG/
+/Proc_FPGA_top2/
+/Guion1/
+/project_1/
+/Diapositivas Sistemas Digtales 2025/
+/LaTeX/
+/LaTeX*/
+/vivado-boards-master/
+/ip_repo/
 
-# Local notes, presentations, and downloaded board repositories.
-Diapositivas Sistemas Digtales 2025/
-Guion1/
-vivado-boards-master/
-guia_top2_fpga.tex
+# Notes, drafts and temporary captures
+/*.zip
+/_*.txt
+/tmp/
+/tmp*.txt
+/cap*_extract.txt
+/cap*_check.txt
+/librecad_diagram_preview-*.png
+/procesador_diseno_preview-*.png
+/waveform*.vcd
+/guia_top2_fpga.tex
 
-# Vivado generated output.
+# Vivado/XSim temporary files
 .Xil/
 **/.Xil/
+xsim.dir/
+**/xsim.dir/
 *.jou
 *.log
 *.backup.jou
@@ -18,11 +33,10 @@ guia_top2_fpga.tex
 *.pb
 *.wdb
 *.wcfg
+*.str
 dfx_runtime.txt
-xsim.dir/
-**/xsim.dir/
 
-# Vivado generated project folders.
+# Vivado generated directories
 **/*.cache/
 **/*.gen/
 **/*.hw/
@@ -30,16 +44,18 @@ xsim.dir/
 **/*.runs/
 **/*.sim/
 
-# Firmware build products.
-**/build/
+# Firmware build products
+**/build/**
 *.elf
 *.bin
 *.map
 *.disasm.txt
 *.sections.txt
 *.mif
+*.o
+*.dcp
 
-# Keep the definitive Vivado project sources visible.
+# Keep the final project sources, block designs, firmware, local IPs and verification files
 !ProcesadorRISCV-32i_1_0_0/
 !ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.xpr
 !ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/
@@ -49,3 +65,14 @@ xsim.dir/
 !ProcesadorRISCV-32i_1_0_0/firmware/programs/**
 !ProcesadorRISCV-32i_1_0_0/firmware/scripts/
 !ProcesadorRISCV-32i_1_0_0/firmware/scripts/**
+!ProcesadorRISCV-32i_1_0_0/firmware/build/
+!ProcesadorRISCV-32i_1_0_0/firmware/build/firmware/
+!ProcesadorRISCV-32i_1_0_0/firmware/build/firmware/*.coe
+!ProcesadorRISCV-32i_1_0_0/ip_repo/
+!ProcesadorRISCV-32i_1_0_0/ip_repo/**
+!ProcesadorRISCV-32i_1_0_0/verification/
+!ProcesadorRISCV-32i_1_0_0/verification/**
+
+# Files ignored even if they are inside the Vivado source tree
+/ProcesadorRISCV-32i_1_0_0/**/*.pdf
+/ProcesadorRISCV-32i_1_0_0/repair_*.tcl
