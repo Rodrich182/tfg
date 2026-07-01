@@ -49,7 +49,7 @@
     <Option Name="ActiveSimSet" Val="sim_1"/>
     <Option Name="DefaultLib" Val="xil_defaultlib"/>
     <Option Name="ProjectType" Val="Default"/>
-    <Option Name="IPRepoPath" Val="$PPRDIR/../../../../../../../../ip_repo"/>
+    <Option Name="IPRepoPath" Val="$PPRDIR/ip_repo"/>
     <Option Name="IPOutputRepo" Val="$PCACHEDIR/ip"/>
     <Option Name="IPDefaultOutputPath" Val="$PGENDIR/sources_1"/>
     <Option Name="IPCachePermission" Val="read"/>
@@ -257,18 +257,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../../../../../../../../../../../../../../../firmware/build/firmware/tfg_mmio_explicacion.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PPRDIR/../../../../../../../../../../../../firmware/build/firmware/tfg_mmio_explicacion.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <File Path="$PGENDIR/sources_1/bd/half_adder/hdl/half_adder_wrapper.vhd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
@@ -283,25 +271,7 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PPRDIR/../../../../../../../../../../../../firmware/build/firmware/rv32i_instruction_selfcheck.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PPRDIR/../../../../../../../../firmware/build/firmware/rv32i_instruction_selfcheck.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PPRDIR/../../../../../../../../firmware/build/firmware/tfg_mmio_minimo.coe">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PPRDIR/../../../../firmware/build/firmware/tfg_mmio_minimo.coe">
+      <File Path="$PPRDIR/firmware/build/firmware/fpga_four_stage_buttons_demo.coe">
         <FileInfo>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -316,7 +286,7 @@
       <Filter Type="Constrs"/>
       <File Path="$PSRCDIR/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc">
         <FileInfo>
-          <Attr Name="ImportPath" Val="$PPRDIR/../../../../../../../../../../../../../../../../../TFG/TFG.srcs/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/constrs_1/imports/Downloads/Arty-A7-100-Master.xdc"/>
           <Attr Name="ImportTime" Val="1776266306"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="implementation"/>
@@ -357,7 +327,7 @@
       <File Path="$PSRCDIR/sim_1/imports/new/tb_rv32i_vectors_pkg.vhd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_rv32i_vectors_pkg.vhd"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_rv32i_vectors_pkg.vhd"/>
           <Attr Name="ImportTime" Val="1781545119"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -366,7 +336,7 @@
       <File Path="$PSRCDIR/sim_1/imports/new/tb_sys_cpu_2_0_0_wrapper_instr_selfcheck.vhd">
         <FileInfo SFType="VHDL2008">
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_sys_cpu_2_0_0_wrapper_instr_selfcheck.vhd"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_sys_cpu_2_0_0_wrapper_instr_selfcheck.vhd"/>
           <Attr Name="ImportTime" Val="1781546090"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -382,7 +352,7 @@
       <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_full_adder_1bit_selfcheck.vhd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_unit_full_adder_1bit_selfcheck.vhd"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_full_adder_1bit_selfcheck.vhd"/>
           <Attr Name="ImportTime" Val="1781540652"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -391,7 +361,7 @@
       <File Path="$PSRCDIR/sim_1/imports/new/tb_unit_half_adder_selfcheck.vhd">
         <FileInfo>
           <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="ImportPath" Val="C:/Users/rodrich/Documents/AA_uni/reps/tfg/ProcesadorRISCV-32i_1_0_0/ProcesadorRISCV-32i_1_0_0.srcs/sim_1/new/tb_unit_half_adder_selfcheck.vhd"/>
+          <Attr Name="ImportPath" Val="$PSRCDIR/sim_1/new/tb_unit_half_adder_selfcheck.vhd"/>
           <Attr Name="ImportTime" Val="1781540652"/>
           <Attr Name="UsedIn" Val="synthesis"/>
           <Attr Name="UsedIn" Val="simulation"/>
@@ -528,59 +498,6 @@
           <Attr Name="UsedIn" Val="simulation"/>
         </FileInfo>
       </File>
-      <File Path="$PIPUSERFILESDIR/bd/half_adder/ip/half_adder_util_vector_logic_0_0/sim/half_adder_util_vector_logic_0_0.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PIPUSERFILESDIR/bd/half_adder/ip/half_adder_util_vector_logic_0_2/sim/half_adder_util_vector_logic_0_2.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_clk_wiz_0_0/cpu_2_0_0_clk_wiz_0_0.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_clk_wiz_0_0/cpu_2_0_0_clk_wiz_0_0_clk_wiz.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PIPUSERFILESDIR/bd/cpu_2_0_0/ip/cpu_2_0_0_reset_inv_0_0/sim/cpu_2_0_0_reset_inv_0_0.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PIPUSERFILESDIR/bd/UC_2_0_0_inst_0/ip/UC_2_0_0_inst_0_dist_mem_gen_0_0/sim/UC_2_0_0_inst_0_dist_mem_gen_0_0.v">
-        <FileInfo>
-          <Attr Name="AutoDisabled" Val="1"/>
-          <Attr Name="UsedIn" Val="synthesis"/>
-          <Attr Name="UsedIn" Val="implementation"/>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
-      <File Path="$PPRDIR/../../../../tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck_behav.wcfg">
-        <FileInfo>
-          <Attr Name="UsedIn" Val="simulation"/>
-        </FileInfo>
-      </File>
       <Config>
         <Option Name="DesignMode" Val="RTL"/>
         <Option Name="TopModule" Val="tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck"/>
@@ -592,7 +509,6 @@
         <Option Name="PamSignalDriverFile" Val="xil_bypass_driver"/>
         <Option Name="PamPseudoTop" Val="pseudo_tb"/>
         <Option Name="SrcSet" Val="sources_1"/>
-        <Option Name="XSimWcfgFile" Val="$PPRDIR/../../../../tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck_behav.wcfg"/>
         <Option Name="CosimPdi" Val=""/>
         <Option Name="CosimPlatform" Val=""/>
         <Option Name="CosimElf" Val=""/>

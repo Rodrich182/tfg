@@ -54,7 +54,8 @@ drive. This avoids path length issues when Vivado regenerates IP output
 products.
 
 ```powershell
-subst R: "C:\Users\rodrich\Documents\AA uni\reps\tfg\ProcesadorRISCV-32i_1_0_0"
+cd C:\path\to\the\cloned\repository
+subst R: "$PWD\ProcesadorRISCV-32i_1_0_0"
 ```
 
 Then open:
@@ -103,7 +104,10 @@ disassembly and MIF files are generated artifacts and are ignored.
 
 ## Loading a COE File into the Instruction Memory
 
-To change the ROM image used by `UC_2_0_0`, run this in the Vivado Tcl Console:
+To change the ROM image used by `UC_2_0_0`, run this in the Vivado Tcl Console.
+The source control-unit BD is edited first and the complete CPU BD is generated
+afterwards. Generating both designs concurrently can leave Vivado output
+products or project metadata temporarily locked.
 
 ```tcl
 set coe_file [file normalize {R:/firmware/build/firmware/tfg_mmio_minimo.coe}]
@@ -111,16 +115,34 @@ puts $coe_file
 puts [file exists $coe_file]
 
 open_bd_design {R:/ProcesadorRISCV-32i_1_0_0.srcs/sources_1/bd/UC_2_0_0/UC_2_0_0.bd}
-add_files -quiet -fileset sources_1 $coe_file
 set_property -dict [list CONFIG.coefficient_file $coe_file] [get_bd_cells dist_mem_gen_0]
 validate_bd_design
 save_bd_design
-generate_target all [get_files {R:/ProcesadorRISCV-32i_1_0_0.srcs/sources_1/bd/UC_2_0_0/UC_2_0_0.bd}]
+
+close_bd_design [get_bd_designs UC_2_0_0]
+open_bd_design {R:/ProcesadorRISCV-32i_1_0_0.srcs/sources_1/bd/cpu_2_0_0/cpu_2_0_0.bd}
+upgrade_bd_cells [get_bd_cells UC_2_0_0_0]
+validate_bd_design
+save_bd_design
+
+set cpu_bd [get_files {R:/ProcesadorRISCV-32i_1_0_0.srcs/sources_1/bd/cpu_2_0_0/cpu_2_0_0.bd}]
+reset_target all $cpu_bd
+generate_target all $cpu_bd
 ```
 
 If `puts [file exists $coe_file]` returns `0`, Vivado cannot see the file. The
 usual fix is to check the `subst R:` mapping or use a valid absolute path with
 forward slashes.
+
+The `dist_mem_gen_0` shown inside `UC_2_0_0_inst_0` is a generated, read-only
+copy of the Block Design Container. It is expected that Vivado does not allow
+editing it directly. If this generated copy remains stale after refreshing the
+container, close Vivado, rename the following generated directory and generate
+the output products of `cpu_2_0_0` again:
+
+```text
+R:/ProcesadorRISCV-32i_1_0_0.gen/sources_1/bd/cpu_2_0_0/bd/UC_2_0_0_inst_0
+```
 
 ## Regenerating Vivado Output Products
 
@@ -191,6 +213,29 @@ ProcesadorRISCV-32i_1_0_0/verification/verification_matrix.md
 For self-checking tests, a successful run prints `TB PASSED` in the Vivado Tcl
 Console.
 
+The main end-to-end checks are:
+
+| Testbench | Purpose | Expected result |
+| --- | --- | --- |
+| `tb_sys_cpu_2_0_0_wrapper_instr_selfcheck` | RV32I instruction, control and datapath trace | `TB PASSED: CPU controls, datapath and RV32I instruction trace` |
+| `tb_sys_cpu_2_0_0_wrapper_buttons_demo_selfcheck` | Button navigation, MMIO reads and LED writes | `TB PASSED: tb_sys_cpu_2_0_0_wrapper_buttons_demo_selfcheck` |
+| `tb_sys_cpu_2_0_0_wrapper_tfg_mmio_selfcheck` | Basic LED/button MMIO sequence | `TB PASSED` |
+
+The generated XSim launch script often contains `run 1000ns`, which is only a
+short smoke run. Use `run -all` for a complete self-check. After changing a COE
+file, clear any previously compiled ROM model before relaunching simulation:
+
+```tcl
+close_sim -force
+reset_simulation
+launch_simulation
+run -all
+```
+
+The instruction self-check currently completes at approximately `323090 ns`.
+The button demonstration is intentionally slower because its production
+firmware includes software debounce and animation delays.
+
 ## Typical Bitstream Checklist
 
 1. Create the `R:` drive with `subst`.
@@ -198,7 +243,7 @@ Console.
 3. Build or check the `.coe` file that should be loaded into instruction
    memory.
 4. Assign the `.coe` file to `UC_2_0_0/dist_mem_gen_0`.
-5. Regenerate `UC_2_0_0`, `UPG_2_0_0` and `cpu_2_0_0`.
+5. Refresh the `UC_2_0_0_0` container and regenerate `cpu_2_0_0`.
 6. Run the relevant unit and system testbenches.
 7. Run synthesis, implementation and bitstream generation.
 
